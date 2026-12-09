@@ -3,7 +3,7 @@
 - [x] 1. Setup, health endpoint and schema inference
 - [x] 2. Comparator, compare API, CLI and Compare page
 - [x] 3. Database, baselines, demo API and proxy
-- [ ] 4. Remaining pages and end-to-end test
+- [x] 4. Remaining pages and end-to-end test
 - [ ] 5. Documentation, CI and polish
 
 ## Decisions
@@ -21,3 +21,5 @@
 - SQLite reserves the writer before candidate merges and approvals. On supersession, open findings become resolved; acknowledged findings retain their review history.
 - Proxy analysis uses a 5 MiB decoded-body cap. Responses are buffered; streaming, SSE, WebSockets and HTTP/2 push are unsupported. Per-request overhead is logged. The <10 ms target has no performance certification.
 - Verified the proxy-to-demo workflow with two live local servers, plus the backend suite and frontend production build. The test client still emits its existing AnyIO deprecation warning.
+- Playground uses the configured demo project's URL for scenario changes. A repeat run trains a new candidate when the variant already has an active baseline and no candidate. Restore resets the demo scenario while preserving review history.
+- Verified the two-server HTTP test and exercised the six-step flow, export, review filters and actions, and endpoint approval in Chromium on Linux. The existing test-client warning remains. Windows commands are documented and were not executed here.
