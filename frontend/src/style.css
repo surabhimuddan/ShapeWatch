@@ -192,3 +192,77 @@ td small {
     align-items: flex-start;
   }
 }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  border-bottom: 1px solid #34434d;
+  gap: 16px;
+  padding: 18px 0;
+}
+.stats dt,
+.step-index {
+  font: 12px/1.4 monospace;
+  color: #a7b6bf;
+}
+.stats dd {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.filters,
+.review {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filters {
+  margin: 18px 0;
+}
+.filters label {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.filters select {
+  display: block;
+}
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+.steps > li {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #37444e;
+  border-radius: 8px;
+  background: #161e25;
+}
+.steps li[aria-current="step"] {
+  border-color: #74bf9d;
+}
+.steps h3 {
+  border: 0;
+  padding: 0;
+}
+.steps button,
+.steps select,
+.steps article {
+  margin-top: 10px;
+}
+.step-index {
+  padding-top: 3px;
+}
+.review button,
+td button {
+  color: #89e4c1;
+  padding: 4px 0;
+}
+.stats dd,
+.tree {
+  overflow-wrap: anywhere;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #87e6bc;
+  outline-offset: 2px;
+}

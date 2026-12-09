@@ -1,3 +1,7 @@
+import { Stats } from "./components/live";
+import { Findings, icons } from "./pages/Findings";
+import { Endpoints } from "./pages/Endpoints";
+import { Playground } from "./pages/Playground";
 import { useState } from "react";
 import {
   Activity,
@@ -7,10 +11,6 @@ import {
   FlaskConical,
   ArrowRight,
   Braces,
-  CircleAlert,
-  TriangleAlert,
-  Info,
-  CirclePlus,
 } from "lucide-react";
 import { compare, type Node, type Report, type Segment } from "./api/client";
 import user1 from "../../examples/users/user-1.json";
@@ -30,13 +30,6 @@ const pages = {
   Findings: Flag,
   Playground: FlaskConical,
 };
-const icons = {
-  high: CircleAlert,
-  medium: TriangleAlert,
-  low: CirclePlus,
-  info: Info,
-};
-
 function Tree({
   node,
   path = [],
@@ -83,7 +76,8 @@ function Results({ result }: { result: Report }) {
       <h2>
         {result.status === "no_drift"
           ? "No structural drift"
-          : result.findings.length + (result.findings.length === 1 ? " finding" : " findings")}
+          : result.findings.length +
+            (result.findings.length === 1 ? " finding" : " findings")}
       </h2>
       {result.findings.length > 0 && (
         <div className="overflow-x-auto">
@@ -183,9 +177,17 @@ export default function App() {
         <header>
           <GitCompareArrows size={18} /> Workspace / {page}
         </header>
+        <Stats />
         <h1>{page}</h1>
+        <div hidden={page !== "Playground"}>
+          <Playground />
+        </div>
         {page !== "Compare" ? (
-          <p>Coming soon.</p>
+          page === "Endpoints" ? (
+            <Endpoints />
+          ) : page === "Findings" ? (
+            <Findings />
+          ) : null
         ) : (
           <>
             <p>Inspect structural changes between JSON responses.</p>
