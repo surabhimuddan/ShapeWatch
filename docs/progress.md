@@ -2,7 +2,7 @@
 
 - [x] 1. Setup, health endpoint and schema inference
 - [x] 2. Comparator, compare API, CLI and Compare page
-- [ ] 3. Database, baselines, demo API and proxy
+- [x] 3. Database, baselines, demo API and proxy
 - [ ] 4. Remaining pages and end-to-end test
 - [ ] 5. Documentation, CI and polish
 
@@ -17,3 +17,7 @@
 - Compare treats an outer list as a sample batch. Use an extra pair of brackets for one root-array document. Empty batches receive HTTP 422.
 - A single same-type missing/added sibling pair gets a rename suggestion alongside the original findings. Fingerprints use a canonical JSON array of the four identity fields.
 - Compare returns both inferred schemas for rendering the trees. The sidebar reserves later pages until their services exist.
+- Milestone 3 uses DRIFT_DB_PATH (default drift.db in the working directory). The API accepts a JSON value in the manual observation body field. Invalid response JSON is counted per running instance. Durable aggregates come from SQLite.
+- SQLite reserves the writer before candidate merges and approvals. On supersession, open findings become resolved; acknowledged findings retain their review history.
+- Proxy analysis uses a 5 MiB decoded-body cap. Responses are buffered; streaming, SSE, WebSockets and HTTP/2 push are unsupported. Per-request overhead is logged. The <10 ms target has no performance certification.
+- Verified the proxy-to-demo workflow with two live local servers, plus the backend suite and frontend production build. The test client still emits its existing AnyIO deprecation warning.
