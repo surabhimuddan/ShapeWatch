@@ -1,0 +1,64 @@
+{
+  "root": {
+    "properties": {
+      "age": {
+        "seen": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "id": {
+        "seen": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "name": {
+        "seen": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "profile": {
+        "properties": {
+          "label": {
+            "seen": 3,
+            "types": {
+              "string": 3
+            }
+          }
+        },
+        "seen": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "roles": {
+        "empty_arrays": 0,
+        "items": {
+          "properties": {
+            "label": {
+              "seen": 3,
+              "types": {
+                "string": 3
+              }
+            }
+          },
+          "seen": 3,
+          "types": {
+            "object": 3
+          }
+        },
+        "seen": 3,
+        "types": {
+          "array": 3
+        }
+      }
+    },
+    "seen": 3,
+    "types": {
+      "object": 3
+    }
+  },
+  "samples": 3
+}
