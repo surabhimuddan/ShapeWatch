@@ -1,0 +1,11 @@
+{
+  "customer": {
+    "id": 1
+  },
+  "items": [
+    {
+      "sku": "A",
+      "price": 12
+    }
+  ]
+}
